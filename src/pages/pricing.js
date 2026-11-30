@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import Layout from '@theme/Layout';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './pricing.module.css';
@@ -8,18 +8,19 @@ const tiers = [
     name: 'Free',
     price: '$0',
     period: 'forever',
-    description: 'Manage your tasks on Android for free and connect to popular cloud services.',
     features: [
       'No account or internet required',
       'Unlimited tasks, lists, tags, and reminders',
       'Recurring tasks and notifications',
       'Location-based reminders',
-      'Connect to Google Tasks and Microsoft To Do',
+      'Synchronize with Google Tasks on Android and iOS',
+      'Synchronize with Microsoft To Do',
     ],
     cta: {
       label: 'Install on Google Play',
       href: 'https://play.google.com/store/apps/details?id=org.tasks',
     },
+    desktopDownload: true,
   },
   {
     name: 'Tasks.org Cloud',
@@ -31,10 +32,6 @@ const tiers = [
         price: '$2.49',
         period: '/month',
         note: 'Billed annually ($29.99/year)',
-        secondary: {
-          label: 'Or sponsor on GitHub for $30/year',
-          href: 'https://github.com/sponsors/abaker',
-        },
       },
       {
         id: 'monthly',
@@ -42,15 +39,11 @@ const tiers = [
         price: '$2.99',
         period: '/month',
         note: 'Billed monthly',
-        secondary: {
-          label: 'Or sponsor on GitHub for $3/month',
-          href: 'https://github.com/sponsors/abaker',
-        },
       },
     ],
     features: [
-      'All name-your-price features',
-      'Instant sync between Android and desktop',
+      'All Tasks.org Supporter features',
+      'Instant sync between Android, iOS, and desktop',
       'Friends & Family list sharing',
       'Email-to-task with a private inbox',
       'Connect to Apple Reminders on iOS',
@@ -59,38 +52,74 @@ const tiers = [
       label: 'Subscribe on Google Play',
       href: 'https://play.google.com/store/apps/details?id=org.tasks',
     },
+    desktopDownload: true,
     featured: true,
     badge: 'Recommended',
   },
   {
-    name: 'Name-your-price',
+    name: 'Tasks.org Supporter',
     price: 'From $0.99',
     period: '/year',
     description: 'Choose your own subscription price. Unlocks all in-app features.',
     features: [
       'Custom themes and icons',
       'Self-hosted synchronization with DAVx⁵, CalDAV, and EteSync',
-      'Tasks.org for desktop',
+      'Synchronize with Google Tasks on desktop',
       'Support open source software',
     ],
     cta: {
       label: 'Subscribe on Google Play',
       href: 'https://play.google.com/store/apps/details?id=org.tasks',
     },
-    secondary: {
-      label: 'Or sponsor on GitHub for $1/year',
-      href: 'https://github.com/sponsors/abaker',
-    },
+    desktopDownload: true,
   },
 ];
 
-function Tier({tier}) {
+const DOWNLOAD_URL = 'https://download.tasks.org';
+
+const DESKTOP_LABELS = {
+  macos: 'Download for macOS',
+  windows: 'Download for Windows',
+  linux: 'Download for Linux',
+  desktop: 'Download for desktop',
+};
+
+function usePlatform() {
+  const [platform, setPlatform] = useState('android');
+  useEffect(() => {
+    const ua = navigator.userAgent;
+    const hinted = navigator.userAgentData?.platform ?? '';
+    const isIOS =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (/android/i.test(ua)) {
+      setPlatform('android');
+    } else if (isIOS) {
+      setPlatform('ios');
+    } else if (/mac/i.test(hinted) || /Mac OS X/.test(ua)) {
+      setPlatform('macos');
+    } else if (/win/i.test(hinted) || /Windows/.test(ua)) {
+      setPlatform('windows');
+    } else if (/linux/i.test(hinted) || /Linux|X11/.test(ua)) {
+      setPlatform('linux');
+    } else {
+      setPlatform('desktop');
+    }
+  }, []);
+  return platform;
+}
+
+function Tier({tier, platform}) {
   const [billingId, setBillingId] = useState(tier.billingOptions?.[0]?.id);
   const billing = tier.billingOptions?.find((o) => o.id === billingId);
   const price = billing?.price ?? tier.price;
   const period = billing?.period ?? tier.period;
   const priceNote = billing?.note ?? tier.priceNote;
-  const secondary = billing?.secondary ?? tier.secondary;
+  const desktopLabel = DESKTOP_LABELS[platform];
+  const cta =
+    tier.desktopDownload && desktopLabel
+      ? {label: desktopLabel, href: DOWNLOAD_URL}
+      : tier.cta;
 
   return (
     <div className={`${styles.tier}${tier.featured ? ` ${styles.tierFeatured}` : ''}`}>
@@ -137,12 +166,16 @@ function Tier({tier}) {
           </li>
         ))}
       </ul>
-      <a className={`button button--primary button--block ${styles.cta}`} href={tier.cta.href}>
-        {tier.cta.label}
-      </a>
-      {secondary && (
-        <a className={styles.secondary} href={secondary.href}>
-          {secondary.label}
+      {platform === 'ios' ? (
+        <button
+          type="button"
+          className={`button button--primary button--block ${styles.cta}`}
+          disabled>
+          Coming soon
+        </button>
+      ) : (
+        <a className={`button button--primary button--block ${styles.cta}`} href={cta.href}>
+          {cta.label}
         </a>
       )}
     </div>
@@ -151,6 +184,7 @@ function Tier({tier}) {
 
 export default function Pricing() {
   const {siteConfig} = useDocusaurusContext();
+  const platform = usePlatform();
   return (
     <Layout
       title={`Pricing | ${siteConfig.title}`}
@@ -168,11 +202,11 @@ export default function Pricing() {
           <div className="container">
             <div className={styles.tiers}>
               {tiers.map((tier) => (
-                <Tier key={tier.name} tier={tier} />
+                <Tier key={tier.name} tier={tier} platform={platform} />
               ))}
             </div>
             <p className={styles.footnote}>
-              Google Play subscriptions include a 7-day free trial. You can upgrade, downgrade, or cancel at any time.
+              Subscriptions include a 7-day free trial. You can upgrade, downgrade, or cancel at any time.
             </p>
           </div>
         </section>

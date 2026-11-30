@@ -25,7 +25,4 @@ You can generate app passwords to sign in to your Tasks.org account from third-p
 
 ## Pricing
 
-Tasks.org Cloud is available with the following subscriptions:
-
-- Google Play subscription for $2.99/month or $29.99/year
-- [GitHub sponsorship](https://github.com/sponsors/abaker) for $3/month
+Tasks.org Cloud is available with a subscription of $2.99/month or $29.99/year
