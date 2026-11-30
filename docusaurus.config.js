@@ -90,7 +90,7 @@ module.exports = {
               to: 'terms',
             },
             {
-              label: 'Refund policy',
+              label: 'Refunds & cancellations',
               to: 'refund',
             },
           ],

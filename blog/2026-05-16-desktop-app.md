@@ -1,7 +1,7 @@
 ---
 slug: desktop-app
 title: Tasks.org on Desktop
-tags: [announcement]
+tags: [announcement, desktop]
 description: Early access on macOS, Windows, and Linux
 ---
 

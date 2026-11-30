@@ -3,11 +3,15 @@ id: donate
 title: Donate
 ---
 
-If you would like to provide a financial contribution to Tasks.org please consider a
-[Google Play subscription](subscribe.md) or [GitHub sponsorship](https://github.com/sponsors/abaker). If you have already subscribed, or would rather
-not subscribe, there are a few alternative methods of providing financial
-support:
+I am [working on Tasks.org full time](/blog/desktop-app) to bring you desktop
+and iOS apps, along with an updated Android experience, all released under a
+free and open-source license. If you would like to provide financial support,
+please consider an [in-app subscription](subscribe.md).
 
+If you have already subscribed, or would rather not subscribe, there are a few
+alternative methods of providing financial support:
+
+* [GitHub sponsorship](https://github.com/sponsors/abaker)
 * [Liberapay](https://liberapay.com/tasks)
 * [Patreon](https://www.patreon.com/tasks)
 * [PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=alex@tasks.org)

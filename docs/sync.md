@@ -61,8 +61,7 @@ table lists the metadata currently synchronized with each service
 | Timer | |              | | | |
 | Comments | |              | | | |
 
-¹ Google Play subscription or [GitHub
-sponsorship](https://github.com/sponsors/abaker) required
+¹ Subscription required
 
 ² In-app subscription required to add two or more Google Task accounts
 
