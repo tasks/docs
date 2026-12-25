@@ -63,7 +63,7 @@ table lists the metadata currently synchronized with each service
 
 ¹ Subscription required
 
-² In-app subscription required to add two or more Google Task accounts
+² Support varies by CalDAV service
 
 ³ Limited to 8192 characters
 
