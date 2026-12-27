@@ -6,6 +6,13 @@ title: Microsoft To Do
 Microsoft To Do is a popular task service offered by Microsoft. To Do can be accessed from a variety of first-party
 apps.
 
+:::warning
+Microsoft says the [To Do apps retire on June 30, 2027](https://support.microsoft.com/planner/to-do-to-planner).
+It says the service and APIs behind them will retire later, on dates it hasn't announced. Keep your own copy of your
+tasks before the apps go. Microsoft says it will offer an export, but hasn't published it yet. Until then, one option
+is this [free script](https://traqxsoftware.com/microsoft-to-do-retiring-export), made by TRAQX Software, which saves your lists, tasks, steps and notes to a zip.
+:::
+
 Microsoft To Do does not support all of Tasks.org's features so it important to understand the limitations.
 
 | Feature | Supported | Notes                                                                                 |
